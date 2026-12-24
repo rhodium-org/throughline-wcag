@@ -13,6 +13,26 @@ This repository holds no application code. It is a directory of small YAML items
 permanent UIDs, validated by `tl check`. Consumers import it under a namespace and
 reference its criteria as `wcag:SR-0019`.
 
+## Before you rely on this
+
+**This source is deliberately not ratified.** It is a transcription of a published
+standard, not expert advice. Nobody here has judged whether a clause is right for your work.
+
+You can borrow it as it stands while you explore. Before you rely on it in production,
+make your own copy, have someone qualified check and ratify the items you use, and point
+your project at a tag of that copy. `tl check --deep-strict` (throughline 6.4.0 or later)
+names the items that still need ratifying.
+[Adopting a published source](https://github.com/rhodium-org/throughline/blob/main/ADOPTING_SOURCES.md)
+gives the steps.
+
+- **Checking a criterion:** find its number (`attrs.source_ref`, such as `1.4.3`) in
+  [WCAG 2.2](https://www.w3.org/TR/WCAG22/). The principle intents and guideline
+  rationales are this project's own summaries, not W3C text.
+- **Sharing your copy:** the criterion text is © W3C and may not be changed. Ratifying
+  adds a signature and leaves the text alone. See [NOTICE](NOTICE).
+- **Using WCAG 2.1 or 2.0:** copy the `release/2.1` or `release/2.0` branch, and run
+  `tl migrate` in your copy before you ratify.
+
 ## Status
 
 A grounded graph of
@@ -100,9 +120,10 @@ release-branch-per-edition model `throughline-asvs` uses for v4 → v5.
 In a consuming project's `throughline.toml`:
 
 ```toml
-[sources.wcag]
+[[sources]]
+namespace = "wcag"
 url = "https://github.com/rhodium-org/throughline-wcag"
-ref = "v2.2.2"        # or v2.1.0 / v2.0.0 for an earlier edition
+ref = "v2.2.3"        # or v2.1.0 / v2.0.0 for an earlier edition
 ```
 
 Then reference a criterion as `wcag:SR-0019` (Contrast Minimum) from your own items.
